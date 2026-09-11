@@ -34,7 +34,7 @@ passende Kapitel.
 | Wer du bist | Lies zuerst |
 |---|---|
 | **Mitspieler** — du willst auf einen Server | [Für Mitspieler](Fuer-Mitspieler) |
-| **Betreiber** — du richtest die Maschine ein | [Installation](Installation), dann [Nach der Installation](Nach-der-Installation) |
+| **Betreiber** — du richtest die Maschine ein | [Neueinrichtung](Neueinrichtung) (geführt, von nichts an) oder [Installation](Installation) (von Hand), dann [Nach der Installation](Nach-der-Installation) |
 | **Bediener im Panel** — du startest, installierst, sicherst | [Funktionen](Funktionen), [Übersicht](Uebersicht), [Server-Einstellungen](Server-Einstellungen) |
 | **Administrator** — Benutzer, Integrationen, Terminal | [Rollen und Benutzer](Rollen-und-Benutzer), [Integrationen](Integrationen) |
 | **Mitentwickler** — du änderst den Code | [Mitwirken](Mitwirken), [Architektur](Architektur), [Sicherheit](Sicherheit) |
@@ -83,7 +83,7 @@ passende Kapitel.
 **Mitspielen:** [Für Mitspieler](Fuer-Mitspieler) ·
 [Statusseite, Spielerzahlen, Verlauf](Spielerzahlen-Verlauf-Statusseite)
 
-**Einrichten:** [Installation](Installation) ·
+**Einrichten:** [Neueinrichtung](Neueinrichtung) · [Installation](Installation) ·
 [Nach der Installation](Nach-der-Installation) · [Konfiguration](Konfiguration)
 
 **Bedienen:** [Funktionen](Funktionen) · [Anmeldung und Konto](Anmeldung-und-Konto) ·

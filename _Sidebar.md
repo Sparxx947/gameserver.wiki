@@ -5,6 +5,7 @@
 * [Statusseite & Spielerzahlen](Spielerzahlen-Verlauf-Statusseite)
 
 **Einrichten · *Setup***
+* [Neueinrichtung (geführt)](Neueinrichtung)
 * [Installation](Installation)
 * [Nach der Installation](Nach-der-Installation)
 * [Konfiguration](Konfiguration)

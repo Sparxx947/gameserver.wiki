@@ -100,8 +100,12 @@ Fehlschlags. Hier jede in zwei Sätzen; der volle Wortlaut steht in
 | **E30** | **Workshop:** Das Spiel lädt, das Panel pflegt nur die Liste — jede ID bei Steam geprüft. | ein eigener Downloader liefe mit dem Spiel auseinander; eine ID eines anderen Spiels würde geladen. |
 | **E32** | **Valheim-Mods über BepInEx aus dem Image**, ungepinnt. | bleibt passend zu Valheim-Updates; der Preis ist fremder Code ohne Prüfsumme. |
 | **E33** | **Kanäle je Spielserver**, erst TeamSpeak, dann Discord mit Sprachkanälen; gelöscht wird nur Unberührtes; der vorhandene Admin-Bot. | ein Kanal kann Monate an Unterhaltung tragen; „der Container ist weg" ist kein Grund, sie zu verlieren. |
+| **E34** | Der **Assistent** schreibt nur die Eingaben der Stufen und ruft dann **dieselben Stufen** auf — er ersetzt sie nicht. | ein zweiter Einrichtungsweg liefe mit den erprobten Stufen auseinander; der Assistent fängt, was **vor** ihnen passieren muss (Schlüssel, SSH-Adresse, Host-Schlüssel, sudo-Passwort). |
 
 > *Newer functions: the Workshop lets the game download and the panel only
 > maintains the list, with every id verified; Valheim mods via the image's
 > unpinned BepInEx; and channels per server — TeamSpeak first, then Discord with
-> voice channels, deleting only untouched ones, using the existing admin bot.*
+> voice channels, deleting only untouched ones, using the existing admin bot;
+> and the setup assistant writes only the stages' inputs and then calls the same
+> stages rather than replacing them — a second setup path would drift, and the
+> assistant catches what must happen before them.*

@@ -6,6 +6,16 @@ allen Gründen: [`docs/02-installation.md`](https://github.com/Sparxx947/gameser
 > called on its own and re-run safely. Full detail with all the reasons is in
 > `docs/02-installation.md`.*
 
+**Geführt geht es einfacher:** `sudo install/assistent.sh` fragt jeden Wert ab,
+prüft DNS-Token, Sicherungsziel und SSH-Schlüssel und ruft dann genau die Stufen
+dieser Seite auf — Schritt für Schritt von der leeren Maschine an beschrieben
+unter [Neueinrichtung](Neueinrichtung). Diese Seite ist der Weg von Hand.
+
+> *Guided is easier: `sudo install/assistent.sh` asks for every value, checks the
+> DNS token, backup target and SSH key and then calls exactly the stages on this
+> page — described step by step from an empty machine on the Neueinrichtung page.
+> This page is the manual path.*
+
 ---
 
 ## Was du brauchst

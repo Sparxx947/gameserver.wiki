@@ -195,11 +195,24 @@ später: den Wert setzen und `install/50-sicherung.sh` erneut laufen lassen.
 
 ## Ganzer Server verloren
 
+**Geführt:** `sudo install/assistent.sh`, Weg 2 „Wiederaufbau" — Schritt für
+Schritt unter [Neueinrichtung](Neueinrichtung#wiederaufbau-aus-der-sicherung). Er
+wählt je Präfix das neueste Archiv vor seinem Start, spielt zurück, bevor Stufe 50
+ihren ersten Sicherungslauf macht, und übernimmt DNS-Token und Webhooks auf
+Rückfrage. Von Hand:
+
+> *Guided: `sudo install/assistent.sh`, path 2 "rebuild" — see Neueinrichtung. It
+> picks per prefix the newest archive before its start, restores before stage 50
+> makes its first backup run, and takes DNS token and webhooks on request. By
+> hand:*
+
 1. Neue Maschine nach [Installation](Installation), Stufen 10 bis 50.
 2. **Passphrase** von ihrem zweiten Ort nach `/root/.borg-passphrase` (`0600`).
 3. `cd / && borg extract "$REPO::config-<zeit>"` — die compose-Dateien.
 4. Je Spiel den letzten Stand auspacken (immer von `/` aus — die Archive tragen
-   absolute Pfade), Eigentümer richten.
+   absolute Pfade) und mit `--numeric-ids`: Sonst stellt Borg Eigentümer nach
+   Namen her, und ein gleichnamiger Benutzer mit anderer UID übernähme die Welt —
+   ein Container mit fester UID könnte nicht mehr schreiben.
 5. `cd / && borg extract "$REPO::panel-<zeit>"`, `systemctl restart panel` — alle
    Anmeldungen, zweiten Faktoren, Passkeys, Zugänge sind zurück.
 6. Aus `etc-*` nur gezielt holen, was fehlt (DNS-Token, Webhooks,
@@ -209,7 +222,8 @@ später: den Wert setzen und `install/50-sicherung.sh` erneut laufen lassen.
 
 > *Total loss: rebuild stages 10–50, restore the passphrase from its second
 > place, extract `config-*` for the compose files, each game's last state (always
-> from `/`, the archives carry absolute paths), and `panel-*` with a panel
+> from `/`, the archives carry absolute paths, and with `--numeric-ids` — by name
+> a same-named user with another uid would take over the world), and `panel-*` with a panel
 > restart; take only missing files from `etc-*`; start the containers, recreate
 > the DNS names and switch auto-update and idle sleep on again per server — those
 > switches are in no archive.*

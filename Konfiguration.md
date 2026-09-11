@@ -22,8 +22,8 @@ Liegt nur im Arbeitsverzeichnis des Repositoriums, steht in `.gitignore` und wir
 | `SERVER_IPV4` | `203.0.113.10` **oder** `dynamic` | feste Adresse (A-Eintrag pflegt ein Mensch) oder wechselnde (die Maschine misst und schreibt alle 5 min). **Kein** DNS-Name — der bricht die Einrichtung ab |
 | `WELT_NAME` | `meinserver` | Server- und Weltname in den Spielen und im Panel |
 | `ADMIN_USER` | `admin` | Login-Benutzer der Maschine; bekommt Webterminal und sudo |
-| `ADMIN_NETZ` | `203.0.113.0/30` | Netz, das fail2ban nie sperrt |
-| `ADMIN_IP` | `203.0.113.1` | einzige Adresse, von der ufw SSH annimmt |
+| `ADMIN_NETZ` | `203.0.113.0/30` | Netz, das fail2ban nie sperrt — **nicht** der SSH-Zugang; ohne feste Heimadresse eng halten (`127.0.0.1/32`), **nie** `0.0.0.0/0` |
+| `ADMIN_IP` | `203.0.113.1` | Adresse oder Netz, von dem ufw SSH annimmt; ohne feste Heimadresse `0.0.0.0/0` |
 | `SSH_PASSWORT_AUTH` | `no` (Vorgabe) oder `yes` | Passwortanmeldung per SSH; setzt `PasswordAuthentication` **und** `KbdInteractiveAuthentication` |
 | `SSH_ROOT_LOGIN` | `prohibit-password` (Vorgabe), `no`, `forced-commands-only`, `yes` | `PermitRootLogin`; `yes` nur zusammen mit Passwortanmeldung |
 | `ZERTIFIKAT_WEG` | `http-01` (Vorgabe) oder `dns-01` | Zertifikat über Port 80 oder über einen TXT-Eintrag ganz ohne eingehenden Port |
@@ -34,7 +34,9 @@ Liegt nur im Arbeitsverzeichnis des Repositoriums, steht in `.gitignore` und wir
 > working copy and is never committed; every value is mandatory. The table lists
 > them: the DNS zone, the single A record all game CNAMEs point at, the panel's
 > name, the public IPv4 or the word `dynamic`, the world name, the admin login,
-> the network fail2ban never bans, the one address ufw accepts SSH from, SSH
+> the network fail2ban never bans (not SSH access — keep it narrow, never
+> `0.0.0.0/0`), the address or network ufw accepts SSH from (`0.0.0.0/0` without
+> a static home address), SSH
 > password and root login, the certificate path, the backup target or `aus`, and
 > a wildcard target used only in a comment.*
 

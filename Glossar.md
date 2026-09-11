@@ -8,6 +8,7 @@ englischen Entsprechung.
 |---|---|---|
 | **A2S** | A2S | Die Steam-Abfrage, auf die viele Spielserver antworten (Name, Spieler, Plätze, „Passwort nötig"). Genutzt für Spielerzahlen und die Passwortbestätigung |
 | **Abgleich** | comparison | `werkzeuge/abgleich.sh`: Repositorium gegen laufende Maschine, byte-genau |
+| **Assistent** | assistant | `install/assistent.sh`: fragt, prüft, fasst zusammen und ruft nach Bestätigung die Stufen auf — Neueinrichtung, Wiederaufbau oder nur Konfiguration |
 | **Ausrollen** | rollout | Dateien aus dem Repositorium mit eingesetzten Platzhaltern auf die Maschine bringen |
 | **Ausschluss** | exclusion | Pfad, der nicht gesichert wird (meist die Spielinstallation); in `/etc/borg-ausschluss.txt` |
 | **Bauart** | build style | Herkunft eines Katalogeintrags: ich777, LinuxGSM oder eigenes Image |
@@ -41,12 +42,14 @@ englischen Entsprechung.
 | **Verwaltungsport** | management port | RCON, Webkonsole, ServerQuery — immer nur auf `127.0.0.1` |
 | **Vollständigkeitsprüfung** | completeness check | `werkzeuge/vollstaendigkeit.sh`, die Bremse vor jedem Commit |
 | **Wache** | watchdog | `platzwart-wache`: prüft alle fünf Minuten die Lage und meldet Änderungen |
+| **Wiederaufbau** | rebuild | eine verlorene Maschine aus der Sicherung auf einer frischen zurückholen (Weg 2 des Assistenten) |
 | **Weckposten** | wake socket | systemd-Socket, der die Ports eines schlafenden Servers hält und ihn beim ersten Paket weckt |
 | **Wiederherstellungscode** | recovery code | einer von zehn Einmalcodes anstelle des TOTP-Codes |
 | **Workshop** | Steam Workshop | Mods, die der Spielserver selbst von Steam lädt; das Panel pflegt nur die Liste |
 | **Zugangsdaten** | credentials | Seite mit allen Beitritts- und Adminpasswörtern |
 
 > *The glossary above pairs each German term with its English equivalent and a
-> short definition — from A2S and the comparison tool through setup, release,
+> short definition — from A2S, the setup assistant and the comparison tool
+> through setup, rebuild, release,
 > idle sleep and the bridge to the watchdog, wake socket, recovery codes, the
 > Workshop and the credentials page.*
