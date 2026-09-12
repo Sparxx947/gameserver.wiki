@@ -99,6 +99,8 @@ Fehlschlags. Hier jede in zwei Sätzen; der volle Wortlaut steht in
 |---|---|---|
 | **E30** | **Workshop:** Das Spiel lädt, das Panel pflegt nur die Liste — jede ID bei Steam geprüft. | ein eigener Downloader liefe mit dem Spiel auseinander; eine ID eines anderen Spiels würde geladen. |
 | **E32** | **Valheim-Mods über BepInEx aus dem Image**, ungepinnt. | bleibt passend zu Valheim-Updates; der Preis ist fremder Code ohne Prüfsumme. |
+| **E35** | **Module gehen einen eigenen Weg**, nicht den der Spiele. | der Spielweg bringt Passwort, DNS-Name, Kanal und Portregel mit; ein Dienst braucht nichts davon, und Ausnahmen gehören nicht in genau diesen Code. |
+| **E36** | **Container-Zahlen kommen vom Sammler**, nicht von cAdvisor. | cAdvisor will den Docker-Socket — und wer den hat, ist faktisch root. |
 | **E33** | **Kanäle je Spielserver**, erst TeamSpeak, dann Discord mit Sprachkanälen; gelöscht wird nur Unberührtes; der vorhandene Admin-Bot. | ein Kanal kann Monate an Unterhaltung tragen; „der Container ist weg" ist kein Grund, sie zu verlieren. |
 | **E34** | Der **Assistent** schreibt nur die Eingaben der Stufen und ruft dann **dieselben Stufen** auf — er ersetzt sie nicht. | ein zweiter Einrichtungsweg liefe mit den erprobten Stufen auseinander; der Assistent fängt, was **vor** ihnen passieren muss (Schlüssel, SSH-Adresse, Host-Schlüssel, sudo-Passwort). |
 
@@ -106,6 +108,10 @@ Fehlschlags. Hier jede in zwei Sätzen; der volle Wortlaut steht in
 > maintains the list, with every id verified; Valheim mods via the image's
 > unpinned BepInEx; and channels per server — TeamSpeak first, then Discord with
 > voice channels, deleting only untouched ones, using the existing admin bot;
+> modules take their own path rather than the games' (the game path brings
+> passwords, DNS names, channels and the port rule, and exceptions do not belong
+> in that code); container numbers come from the host collector rather than
+> cAdvisor, which would need the Docker socket and thus root;
 > and the setup assistant writes only the stages' inputs and then calls the same
 > stages rather than replacing them — a second setup path would drift, and the
 > assistant catches what must happen before them.*

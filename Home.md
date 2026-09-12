@@ -83,6 +83,8 @@ passende Kapitel.
 **Mitspielen:** [Für Mitspieler](Fuer-Mitspieler) ·
 [Statusseite, Spielerzahlen, Verlauf](Spielerzahlen-Verlauf-Statusseite)
 
+**Statistik:** [Module & Statistik](Module-und-Statistik)
+
 **Einrichten:** [Neueinrichtung](Neueinrichtung) · [Installation](Installation) ·
 [Nach der Installation](Nach-der-Installation) · [Konfiguration](Konfiguration)
 

@@ -8,6 +8,7 @@ englischen Entsprechung.
 |---|---|---|
 | **A2S** | A2S | Die Steam-Abfrage, auf die viele Spielserver antworten (Name, Spieler, Plätze, „Passwort nötig"). Genutzt für Spielerzahlen und die Passwortbestätigung |
 | **Abgleich** | comparison | `werkzeuge/abgleich.sh`: Repositorium gegen laufende Maschine, byte-genau |
+| **Alarm** | alert | eine Regel im Statistik-Modul, die in den Stoerungskanal meldet |
 | **Assistent** | assistant | `install/assistent.sh`: fragt, prüft, fasst zusammen und ruft nach Bestätigung die Stufen auf — Neueinrichtung, Wiederaufbau oder nur Konfiguration |
 | **Ausrollen** | rollout | Dateien aus dem Repositorium mit eingesetzten Platzhaltern auf die Maschine bringen |
 | **Ausschluss** | exclusion | Pfad, der nicht gesichert wird (meist die Spielinstallation); in `/etc/borg-ausschluss.txt` |
@@ -30,6 +31,7 @@ englischen Entsprechung.
 | **Oberkanal / Kategorie** | parent channel / category | unter dem bzw. in der die Kanäle der Spielserver auf TeamSpeak bzw. Discord entstehen |
 | **`panel-aktion`** | bridge | das einzige Skript, das die Oberfläche mit Rechten aufrufen darf |
 | **`panel.json`** | — | Datei eines Katalogservers mit Adresse, Passwörtern, Einrichtungsstand und zurückgehaltenen Ports |
+| **Modul** | module | ein nachinstallierbarer Dienst, der kein Spiel ist (heute: Statistik); eigener Katalog, keine Beitrittsadresse, keine Ports nach aussen |
 | **Platzhalter** | placeholder | `@@NAME@@` in den Dateien des Repositoriums, beim Einbau aus `konfiguration.env` gefüllt |
 | **Positivliste** | allow-list | Liste dessen, was erlaubt ist — alles andere wird abgewiesen |
 | **Probe** | test restore | `sicherung-probe`: ein Archiv auspacken und ansehen, ohne den Server anzufassen |

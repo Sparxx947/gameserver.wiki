@@ -22,6 +22,7 @@
 * [Integrationen](Integrationen)
 * [Kanäle TeamSpeak/Discord](Kanaele-TeamSpeak-Discord)
 * [Protokoll, Terminal, Neustart](Protokoll-Terminal-Neustart)
+* [Module & Statistik](Module-und-Statistik)
 
 **Automatik · *Automation***
 * [Hintergrunddienste](Hintergrunddienste)

@@ -127,7 +127,11 @@ tut es von selbst.
 | Wiederanlauf nach Neustart | auto | vorher laufende Server kommen zurück | [Hintergrunddienste](Hintergrunddienste#nach-einem-neustart) |
 | Abgleich Repo ↔ Maschine | Werkzeug | jede Datei byte-genau | [Betrieb und Wartung](Betrieb-und-Wartung#abgleich) |
 | Vollständigkeitsprüfung | Werkzeug | vor jedem Commit | [Mitwirken](Mitwirken#die-bremse-vor-jedem-commit) |
+| Statistik (Modul) | v · a | Wochen und Monate statt Momentaufnahme: Maschine, Spieler, Platte, Sicherungen | [Module & Statistik](Module-und-Statistik) |
+| Module installieren | a | optionale Dienste nachrüsten, alles als Schalter | [Module & Statistik](Module-und-Statistik#alles-ist-ein-schalter) |
 
 > *Oversight: the audit log, the watchdog, the post-reboot restart, the
-> repository-to-machine comparison and the completeness check before every
-> commit.*
+> repository-to-machine comparison, the completeness check before every commit,
+> and — as an optional module — statistics over weeks and months plus the
+> machinery to install such modules, where everything beyond the basics is a
+> switch.*

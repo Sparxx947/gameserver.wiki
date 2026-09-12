@@ -59,6 +59,8 @@ allen Einzelheiten:
 | `spieler-zaehlen` | `[--einmal] [--zeigen] [--selbsttest]` | Spielerzahlen per A2S |
 | `platzwart-verlauf` | `[--zeigen] [--selbsttest]` | Wochenpuffer für Speicher, CPU, Spieler |
 | `platzwart-status` | `[--zeigen] [--ziel VERZ]` | öffentliche Statusseite schreiben |
+| `platzwart-metriken` | `[--zeigen] [--selbsttest]` | Zahlen für Prometheus schreiben (nur mit dem Modul Statistik) |
+| `modul-verwalten` | `katalog \| status \| installieren \| entfernen \| schalter \| einstellung \| anwenden` | Zusatzmodule — eigener Weg neben dem Spielweg |
 | `platzwart-wache` | `[--trocken] [--selbsttest]` | Lage prüfen, Änderungen melden |
 | `platzwart-melden` | `stoerung\|meldung "Titel" ["Text"]` · `--test` · `--streng` | Meldung nach Discord |
 
