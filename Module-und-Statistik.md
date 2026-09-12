@@ -14,11 +14,13 @@ alles läuft hinter der Anmeldung des Panels. Vollständig mit allen Gründen:
 
 Im Panel unter **Module** (nur `admin`) auf *installieren* klicken; danach steht
 in der Kopfleiste **Statistik**, und wer `verwalten` oder `admin` ist, sieht
-Kurven über Wochen statt einer Momentaufnahme.
+Kurven über Wochen statt einer Momentaufnahme. Der Klick landet direkt auf der
+**Liste der Dashboards**, nicht auf Grafanas Startseite.
 
 > *Click install under Modules (admin only); afterwards the header carries a
 > Statistics entry, and anyone with the verwalten or admin role sees weeks of
-> curves instead of a snapshot.*
+> curves instead of a snapshot. The click lands on the list of dashboards rather
+> than Grafana's start page.*
 
 ---
 
@@ -26,18 +28,25 @@ Kurven über Wochen statt einer Momentaufnahme.
 
 | Dashboard | Tafeln |
 |---|---|
-| **Maschine** | Last, Prozessorauslastung, Arbeitsspeicher, Platte **mit Hochrechnung auf 14 Tage**, Netz- und Plattendurchsatz, Wartezeit auf Ein-/Ausgabe, Laufzeit |
-| **Spielserver** | Spieler je Server (gestapelt), Speicher, Prozessorzeit, **Platte je Server**, Größe und **Alter** der Sicherungen, Netz, schlafende Server |
+| **Maschine** | Last je Kern, Auslastung nach Art, Speicherverteilung, Wartedruck (PSI), Platte **mit Hochrechnung auf 14 Tage**, Inodes, Durchsatz je Gerät, Netz, TCP, offene Dateien |
+| **Spielserver** | Spieler je Server und **Spielerstunden**, Speicher, Prozessorzeit, Netz, Platte und **Wachstum je Tag**, Zustandstabelle, Erreichbarkeit — mit Auswahlfeld je Server |
+| **Docker und Container** | CPU, Speicher gegen Grenze, I/O, Netz je Container, **Neustarts in 24 h**, jüngster Start, Verkehr über die Brücken |
+| **Web und Zertifikat** | Anfragen je Sekunde und Antwortcode, Antwortzeiten p50/p90/p99, gleichzeitig offene Anfragen, **Restlaufzeit des Zertifikats** |
+| **Netz und Erreichbarkeit** | Erreichbarkeit je Spielport (mit Servernamen), Antwortzeiten, Ausfälle, Tailnet, Schnittstellen |
+| **Sicherung und Platte** | Alter und Größe je Archiv, Platte je Server, Wachstum, Hochrechnung auf 30 Tage |
+| **Die Messung selbst** | welche Ziele antworten, Dauer der Abrufe, Alter der Textdateien, Größe der Datenbank |
+| **Server: &lt;name&gt;** | je Spielserver eine eigene Seite — **automatisch angelegt**, wenn der Server entsteht, und mit ihm wieder weg |
 
 Die Fragen, die das beantwortet: Welches Spiel frisst den Platz? Wann ist die
 Platte voll? Wann wird gespielt? Sichert jeder Server noch? Lief der Speicher
 schon vor dem Update so hoch?
 
-> *The machine dashboard shows load, CPU, memory, disk with a 14-day projection,
-> throughput and iowait; the server dashboard shows players stacked, memory, CPU,
-> disk per server, backup size and age, network and sleeping servers — answering
-> which game eats the disk, when it runs out, when people play, whether every
-> server still backs up, and whether memory was already high before the update.*
+> *Seven general dashboards — machine, game servers, Docker and containers, web
+> and certificate, network and reachability, backup and disk, and the measurement
+> itself — plus one per game server, created automatically with the server and
+> removed with it. They answer which game eats the disk, when it runs out, when
+> people play, whether every server still backs up, whether the certificate is
+> being renewed, and whether memory was already high before the update.*
 
 ---
 
@@ -82,15 +91,21 @@ Exporter nur im Docker-Netz.
 
 ## Was es kostet
 
-Rund 0,5 GB Arbeitsspeicher und 1–2 GB Platte bei der Vorgabe. Die
-Messwertdatenbank wird **nicht** gesichert (sie wäre das größte Archiv und am
-wenigsten wert), Grafanas Einstellungen schon. Entfernen ist ein Knopf; die
+Rund 0,5 GB Arbeitsspeicher und 1–2 GB Platte bei der Vorgabe. Ein Modul liegt
+unter `/opt/module`, seine Daten unter `/srv/module` — bewusst außerhalb der
+Verzeichnisse, die alle Spielwerkzeuge durchgehen: In `/opt/stacks` erschien es
+als Spielserver, der immer gestoppt ist. **Gesichert wird es nicht**, und das
+verliert nichts: Dashboards und Datenquelle kommen aus dem Repositorium, die
+Benutzer aus dem Panel, und Messwerte sind Messwerte. Entfernen ist ein Knopf; die
 gesammelten Messwerte bleiben liegen, wenn man sie nicht ausdrücklich
 mitlöscht, Spielstände und Sicherungen bleiben unberührt.
 
-> *Costs: about 0.5 GB of memory and 1–2 GB of disk at the default. The
-> time-series database is not backed up (it would be the largest archive and the
-> least valuable), Grafana's settings are. Removal is one button; collected
+> *Costs: about 0.5 GB of memory and 1–2 GB of disk at the default. A module
+> lives under `/opt/module` with data under `/srv/module`, deliberately outside
+> the directories every game tool walks — in `/opt/stacks` it appeared as a
+> permanently stopped game server. It is not backed up, which loses nothing:
+> dashboards and datasource come from the repository, users from the panel, and
+> metrics are metrics. Removal is one button; collected
 > metrics stay unless explicitly deleted, and saves and backups are untouched.*
 
 ---
