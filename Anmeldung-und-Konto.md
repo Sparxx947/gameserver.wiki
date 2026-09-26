@@ -39,6 +39,11 @@ Schalter, der den zweiten Faktor abschaltet.
 4. Erst jetzt ist das Konto freigeschaltet — und das Panel zeigt **einmal** zehn
    **Wiederherstellungscodes**.
 
+**Dafür hast du sieben Tage** ab dem Anlegen des Kontos. Danach lehnt die
+Anmeldung ab („Frist abgelaufen"), und der Administrator muss das Konto mit
+`Frist erneuern` wieder freigeben. So kann niemand ein halb eingerichtetes Konto
+übernehmen, nur weil er das Startpasswort kennt.
+
 Das TOTP-Geheimnis sieht dabei **niemand außer dir** — auch nicht der
 Administrator, der das Konto angelegt hat. So wandert es nie durch einen Chat
 oder eine Mail.
@@ -47,7 +52,10 @@ oder eine Mail.
 > but no second factor is enrolled yet, there is no session but an enrolment page
 > with a QR code, valid ten minutes and signed with its own key so it can never
 > pass as a session. Scan it, enter the code, and only then is the account
-> active — and the panel shows ten recovery codes once. Nobody but you sees the
+> active — and the panel shows ten recovery codes once. You have seven days
+> from account creation to do this; afterwards login is refused and the
+> administrator has to release the account with "renew deadline", so nobody can
+> take over a half-set-up account just by knowing the initial password. Nobody but you sees the
 > TOTP secret, not even the administrator who created the account, so it never
 > travels through a chat or a mail.*
 

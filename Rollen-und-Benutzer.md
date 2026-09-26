@@ -124,15 +124,18 @@ hat. `2FA zurücksetzen`:
 * setzt das Konto auf „wartet auf erste Anmeldung": Beim nächsten Anmelden mit
   Passwort kommt die Einrichtungsseite mit QR-Code.
 
-Der Knopf erscheint nur bei Konten, deren zweiter Faktor schon eingerichtet ist.
+Der Knopf erscheint bei Konten mit eingerichtetem zweiten Faktor — und als
+`Frist erneuern` bei Konten, deren **Einrichtungsfrist (sieben Tage) abgelaufen**
+ist; das gibt sie für weitere sieben Tage frei.
 Im Protokoll steht, wie viele Codes und Passkeys entwertet wurden.
 
 > *Resetting the second factor, for a lost phone or security key: it creates a
 > new TOTP secret, invalidates all recovery codes and all passkeys of the
 > account (since #254 — before, a passkey on the lost device stayed valid), and
 > puts the account back to "waiting for first login", so the next password login
-> leads to the QR enrolment page. The button appears only for accounts whose
-> second factor is already enrolled. The audit log records how many codes and
+> leads to the QR enrolment page. The button appears for accounts whose second
+> factor is enrolled — and as "renew deadline" for accounts whose seven-day
+> setup deadline has expired, releasing them for another seven days. The audit log records how many codes and
 > passkeys were revoked.*
 
 ---
