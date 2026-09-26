@@ -22,7 +22,10 @@ während jemand spielt**. Ausführlich:
 3. **Zwei verschiedene Antworten:** „schon aktuell" oder „aktualisiert" —
    verglichen wird die **Image-ID** (die JSON-Ausgabe trägt einen Zeitstempel, der
    sich bei jedem `pull` ändert; ein Knopf, der immer „aktualisiert" sagt, wird
-   nicht mehr gelesen).
+   nicht mehr gelesen) — und zwar die des Images **hinter dem Tag**, nicht die der
+   laufenden Container: Die ändert ein `pull` nie, bis September 2026 hieß die
+   Antwort deshalb immer „schon aktuell". Läuft ein Container auf einem älteren
+   Image als sein Tag, gilt der Server ebenfalls als veraltet.
 4. Lief der Server, startet er mit der neuen Fassung neu. **Ein gestoppter Server
    bleibt gestoppt** — die Fassung greift beim nächsten Start (ihn kurz zu starten
    und wieder anzuhalten endete einmal mit einem harten Abbruch).
@@ -30,8 +33,11 @@ während jemand spielt**. Ausführlich:
 > *Updating by hand: settings → operation → update now (from verwalten). A backup
 > of this server first — a precondition, not a step: if it fails, or backups are
 > off entirely, the update does not happen, enforced in the tool. Then compose
-> pull; two distinct answers, "already current" or "updated", decided by image id
-> (the JSON output carries a timestamp that changes on every pull). A running
+> pull; two distinct answers, "already current" or "updated", decided by the id
+> of the image behind the tag (the JSON output carries a timestamp that changes on
+> every pull, and the containers' image never changes on a pull — until September
+> 2026 the answer was therefore always "already current"); a container running an
+> older image than its tag also counts as outdated. A running
 > server restarts on the new version; a stopped one stays stopped and picks the
 > version up at its next start.*
 
